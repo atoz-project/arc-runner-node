@@ -3,7 +3,7 @@
 #
 # Base: official GitHub Actions runner image, pinned to the latest stable release.
 # Check for updates: https://github.com/actions/runner/releases
-FROM ghcr.io/actions/actions-runner:2.337.0
+FROM ghcr.io/actions/actions-runner:2.339.1
 
 # NODE_VERSION is a build argument; NODE_SHA256 must match it:
 # https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt (node-v...-linux-x64.tar.gz row).
