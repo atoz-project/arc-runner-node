@@ -32,12 +32,11 @@ template:
       # command 时 pod 走镜像默认 ENTRYPOINT,在 ECI 上不到 1 秒退出 0,
       # runner 二进制根本没启动,ERS 无限重建 pod(~15 秒一个)。
       # 原生 entrypoint + ECI = 必坏;永远显式设置 command。
-      image: ghcr.io/atoz-project/arc-runner-node:24
-      # 镜像 tag 约定与 golang/rust 不同(见 README):本仓库的 scale set
-      # 固定消费浮动主版本 tag `:24`,不可变的 `:<node 版本>-<日期><run>`
-      # tag 只用于钉版回滚。代价:浮动 tag 使 ECI ImageCache 对本 set 不适用
-      # (ImageCache 按精确 name:tag 匹配,只认不可变 tag)——需要 ImageCache
-      # 时把这里改成钉某个日期 tag。
+      image: ghcr.io/atoz-project/arc-runner-node:24.21.0-202612252
+      # 2026-12-25 教训:当 actions/runner 弃用触发 ARC 0.14.2 `Outdated` 熔断时,
+      # 必须变更 AutoscalingRunnerSet spec 哈希才能退出 Outdated,且浮动 tag `:24`
+      # 在 ECI 上可能命中旧层缓存;因此钉死不可变日期 tag `24.21.0-<YYYYMMDD><run>`
+      # (同时兼容 ECI ImageCache)。
       name: runner
       volumeMounts:
         # 缓存目录契约(见 README):npm(`npm_config_cache`)、pnpm/yarn
